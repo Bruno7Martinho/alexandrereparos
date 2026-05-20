@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Alexandre Reparos Automotivos | Martelinho de Ouro em Sapucaia do Sul</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Especialistas em Martelinho de Ouro, chapeamento e pintura automotiva em Sapucaia do Sul. Qualidade e excelência em reparos automotivos.">
+    <meta name="keywords" content="martelinho de ouro, funilaria, pintura automotiva, sapucaia do sul, reparos automotivos">
+    <meta name="author" content="Alexandre Reparos Automotivos">
+    
+    <!-- Favicon -->
+    <img src="">
+    
+    <!-- Font Awesome (ícones alternativos) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            background-color: #09090b;
+            color: #fafafa;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #18181b;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #dc2626;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b91c1c;
+        }
+
+        /* Animações */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* Header Fixo */
+        .header {
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header-scrolled {
+            background: rgba(9, 9, 11, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #27272a;
+            padding-top: 12px;
+            padding-bottom: 12px;
+        }
+
+        .header-initial {
+            background: linear-gradient(to bottom, rgba(9, 9, 11, 0.8), transparent);
+            padding-top: 24px;
+            padding-bottom: 24px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Botões */
+        .btn-primary {
+            background: #dc2626;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #b91c1c;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(220, 38, 38, 0.3);
+        }
+
+        .btn-secondary {
+            border: 1px solid #3f3f46;
+            color: white;
+            padding: 16px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+        }
+
+        .btn-secondary:hover {
+            border-color: #71717a;
+            background: rgba(63, 63, 70, 0.5);
+        }
+
+        /* Cards */
+        .service-card {
+            background: #18181b;
+            border: 1px solid #27272a;
+            border-radius: 16px;
+            padding: 32px;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            border-color: rgba(220, 38, 38, 0.5);
+            transform: translateY(-5px);
+        }
+
+        /* Grids */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .desktop-nav {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem !important;
+            }
+            
+            .btn-secondary {
+                padding: 12px 24px;
+                font-size: 16px;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .desktop-nav {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: none;
+            }
+        }
+
+        /* Loading state */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #09090b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .loading.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Loading Screen -->
+
+
+<!-- Header -->
+<header class="header header-initial" id="header">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+        <!-- Logo -->
+        <div style="display: flex; align-items: center; gap: 12px;">
+     <div>
+            <h1 style="font-size: 20px; font-weight: 900; letter-spacing: -0.05em; text-transform: uppercase; line-height: 1; color: white; margin: 0;">Alexandre</h1>
+            <span style="font-size: 10px; color: #ef4444; font-weight: bold; text-transform: uppercase; letter-spacing: 0.15em;">Reparos Automotivos</span>
+        </div>
+</div>
+
+        <!-- Desktop Navigation -->
+        <nav class="desktop-nav" style="align-items: center; gap: 32px;">
+            <a href="#servicos" style="color: #d4d4d8; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='#ef4444'" onmouseout="this.style.color='#d4d4d8'">Serviços</a>
+            <a href="#trabalhos" style="color: #d4d4d8; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='#ef4444'" onmouseout="this.style.color='#d4d4d8'">Trabalhos</a>
+            <a href="#sobre" style="color: #d4d4d8; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='#ef4444'" onmouseout="this.style.color='#d4d4d8'">Sobre Nós</a>
+            <a href="#contato" style="color: #d4d4d8; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='#ef4444'" onmouseout="this.style.color='#d4d4d8'">Contato</a>
+            <a href="https://wa.me/5551999045187?text=Olá! Vim pelo site e gostaria de fazer um orçamento." target="_blank" class="btn-primary">Orçamento Rápido</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button class="mobile-menu-btn" id="mobileMenuBtn" style="background: none; border: none; color: #d4d4d8; cursor: pointer; padding: 8px;">
+            <i class="fas fa-bars" style="font-size: 24px;"></i>
+        </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: #09090b; border-bottom: 1px solid #27272a; padding: 16px 24px; flex-direction: column; gap: 16px;">
+        <a href="#servicos" class="mobile-link" style="color: #d4d4d8; text-decoration: none; padding: 12px 0; border-bottom: 1px solid #27272a;">Serviços</a>
+        <a href="#trabalhos" class="mobile-link" style="color: #d4d4d8; text-decoration: none; padding: 12px 0; border-bottom: 1px solid #27272a;">Trabalhos</a>
+        <a href="#sobre" class="mobile-link" style="color: #d4d4d8; text-decoration: none; padding: 12px 0; border-bottom: 1px solid #27272a;">Sobre Nós</a>
+        <a href="#contato" class="mobile-link" style="color: #d4d4d8; text-decoration: none; padding: 12px 0; border-bottom: 1px solid #27272a;">Contato</a>
+        <a href="https://wa.me/5551999045187?text=Olá! Vim pelo site e gostaria de fazer um orçamento." target="_blank" class="btn-primary" style="text-align: center; justify-content: center;">Falar no WhatsApp</a>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section style="position: relative; padding-top: 128px; padding-bottom: 80px; min-height: 90vh; display: flex; align-items: center; overflow: hidden;">
+    <!-- Background -->
+    <div style="position: absolute; inset: 0; z-index: 0;">
+        <img src="https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&q=80" alt="Oficina Premium" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.2; filter: grayscale(1);">
+        <div style="position: absolute; inset: 0; background: linear-gradient(to top, #09090b, rgba(9,9,11,0.8), transparent);"></div>
+        <div style="position: absolute; inset: 0; background: linear-gradient(to right, #09090b, rgba(9,9,11,0.9), transparent); width: 100%;"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="container" style="position: relative; z-index: 10;">
+        <div style="max-width: 768px;">
+            
+
+            <h1 class="hero-title" style="font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 800; line-height: 1.1; margin-bottom: 24px; color: white;">
+                Excelência em <br>
+                <span style="background: linear-gradient(to right, #ef4444, #b91c1c); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Reparos Automotivos</span>
+            </h1>
+
+            <p style="font-size: clamp(1rem, 2vw, 1.25rem); color: #d4d4d8; margin-bottom: 40px; max-width: 600px; line-height: 1.6;">
+                Especialistas em <strong style="color: white;">Martelinho de Ouro</strong>, <strong style="color: white;">chapeamento</strong> e <strong style="color: white;">pintura</strong>. Devolvemos a originalidade e o brilho ao seu veículo com precisão e qualidade em Sapucaia do Sul.
+            </p>
+
+            <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                <a href="https://wa.me/5551999045187?text=Olá! Vim pelo site e gostaria de fazer um orçamento." target="_blank" class="btn-primary" style="padding: 16px 32px; font-size: 18px;">
+                    Fazer Orçamento
+                    <i class="fas fa-chevron-right"></i>
+                </a>
+                <a href="#trabalhos" class="btn-secondary">
+                    Ver Nossos Trabalhos
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Highlights Section -->
+<section style="padding: 48px 0; background: #18181b; border-top: 1px solid #27272a; border-bottom: 1px solid #27272a;">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px;">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <div style="background: rgba(239,68,68,0.1); padding: 12px; border-radius: 8px;">
+                    <i class="fas fa-shield-alt" style="color: #ef4444; font-size: 32px;"></i>
+                </div>
+                <div>
+                    <h4 style="font-weight: bold; font-size: 18px; color: white;">Alta Qualidade</h4>
+                    <p style="font-size: 14px; color: #a1a1aa;">Padrão rigoroso de acabamento.</p>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <div style="background: rgba(239,68,68,0.1); padding: 12px; border-radius: 8px;">
+                    <i class="fas fa-wrench" style="color: #ef4444; font-size: 32px;"></i>
+                </div>
+                <div>
+                    <h4 style="font-weight: bold; font-size: 18px; color: white;">Especialistas</h4>
+                    <p style="font-size: 14px; color: #a1a1aa;">Técnicos experientes no setor.</p>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <div style="background: rgba(239,68,68,0.1); padding: 12px; border-radius: 8px;">
+                    <i class="fas fa-clock" style="color: #ef4444; font-size: 32px;"></i>
+                </div>
+                <div>
+                    <h4 style="font-weight: bold; font-size: 18px; color: white;">Agilidade</h4>
+                    <p style="font-size: 14px; color: #a1a1aa;">Cumprimento de prazos combinados.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="servicos" style="padding: 96px 0;">
+    <div class="container">
+        <div style="text-align: center; max-width: 768px; margin: 0 auto 64px;">
+            <h3 style="color: #ef4444; font-weight: bold; letter-spacing: 0.1em; text-transform: uppercase; font-size: 14px; margin-bottom: 8px;">Nossas Especialidades</h3>
+            <h2 style="font-size: clamp(1.875rem, 4vw, 3rem); font-weight: 900; margin-bottom: 24px; color: white; text-transform: uppercase;">Serviços de Qualidade</h2>
+            <p style="color: #a1a1aa; font-size: 18px;">Técnicas avançadas e materiais de alta qualidade para garantir que seu carro mantenha a autenticidade e o valor de mercado.</p>
+        </div>
+
+        <div class="grid-3">
+            <!-- Service 1 -->
+            <div class="service-card">
+                
+                <div style="width: 56px; height: 56px; border-radius: 12px; background: #09090b; border: 1px solid #27272a; display: flex; align-items: center; justify-content: center; margin-bottom: 24px;">
+                    <i class="fas fa-wrench" style="color: #ef4444; font-size: 24px;"></i>
+                </div>
+                <h3 style="font-size: 24px; font-weight: bold; margin-bottom: 12px; color: white;">Martelinho de Ouro</h3>
+                <p style="color: #a1a1aa; line-height: 1.6; font-size: 14px;">Remoção de amassados mantendo a pintura original de fábrica. Técnica artesanal que preserva o valor e a estética do seu carro sem necessidade de repintura.</p>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-card">
+                <div style="width: 56px; height: 56px; border-radius: 12px; background: #09090b; border: 1px solid #27272a; display: flex; align-items: center; justify-content: center; margin-bottom: 24px;">
+                    <i class="fas fa-car" style="color: #ef4444; font-size: 24px;"></i>
+                </div>
+                <h3 style="font-size: 24px; font-weight: bold; margin-bottom: 12px; color: white;">Chapeamento</h3>
+                <p style="color: #a1a1aa; line-height: 1.6; font-size: 14px;">Recuperação estrutural e alinhamento de carroceria após colisões. Reparos precisos para devolver a segurança e as linhas originais do veículo.</p>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-card">
+                <div style="position: absolute; top: 0; right: 0; background: #dc2626; color: white; font-size: 12px; font-weight: bold; padding: 4px 12px; border-bottom-left-radius: 12px; border-top-right-radius: 16px;">Especialidade</div>
+                <div style="width: 56px; height: 56px; border-radius: 12px; background: #09090b; border: 1px solid #27272a; display: flex; align-items: center; justify-content: center; margin-bottom: 24px;">
+                    <i class="fas fa-spray-can" style="color: #ef4444; font-size: 24px;"></i>
+                </div>
+                <h3 style="font-size: 24px; font-weight: bold; margin-bottom: 12px; color: white;">Pintura Automotiva</h3>
+                <p style="color: #a1a1aa; line-height: 1.6; font-size: 14px;">Trabalhamos com tintas premium, acerto de cor exato e aplicação em estufa para um acabamento perfeito, livre de impurezas e com brilho intenso.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Portfolio Section -->
+<section id="trabalhos" style="padding: 96px 0; background: #18181b;">
+    <div class="container">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; gap: 24px;">
+            <div>
+                <h3 style="color: #ef4444; font-weight: bold; letter-spacing: 0.1em; text-transform: uppercase; font-size: 14px; margin-bottom: 8px;">Portifólio</h3>
+                <h2 style="font-size: clamp(1.875rem, 4vw, 2.5rem); font-weight: 900; color: white; text-transform: uppercase;">Nossos Trabalhos</h2>
+            </div>
+            <a href="https://instagram.com/alexandre_reparos_automotivos" target="_blank" style="display: flex; align-items: center; gap: 8px; color: #d4d4d8; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#d4d4d8'">
+                <i class="fab fa-instagram" style="color: #ef4444; font-size: 20px;"></i>
+                <span>Ver mais no Instagram</span>
+            </a>
+        </div>
+
+        <div class="grid-4">
+            <div style="aspect-ratio: 4/5; background: #27272a; border-radius: 12px; overflow: hidden; position: relative; cursor: pointer;" onmouseover="this.querySelector('.portfolio-overlay').style.opacity='1'" onmouseout="this.querySelector('.portfolio-overlay').style.opacity='0'">
+                <img src="img/recuperacao.jfif" alt="Recuperação de traseira" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s;">
+                <div class="portfolio-overlay" style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(9,9,11,0.9), transparent); opacity: 0; transition: opacity 0.3s; display: flex; align-items: flex-end; padding: 16px;">
+                    <span style="color: white; font-weight: 500; font-size: 14px;">Recuperação Estrutural</span>
+                </div>
+            </div>
+            <div style="aspect-ratio: 4/5; background: #27272a; border-radius: 12px; overflow: hidden; position: relative; cursor: pointer;" onmouseover="this.querySelector('.portfolio-overlay').style.opacity='1'" onmouseout="this.querySelector('.portfolio-overlay').style.opacity='0'">
+                <img src="img/pintura.jfif" alt="Estufa de pintura" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s;">
+                <div class="portfolio-overlay" style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(9,9,11,0.9), transparent); opacity: 0; transition: opacity 0.3s; display: flex; align-items: flex-end; padding: 16px;">
+                    <span style="color: white; font-weight: 500; font-size: 14px;">Preparação para Pintura</span>
+                </div>
+            </div>
+            <div style="aspect-ratio: 4/5; background: #27272a; border-radius: 12px; overflow: hidden; position: relative; cursor: pointer;" onmouseover="this.querySelector('.portfolio-overlay').style.opacity='1'" onmouseout="this.querySelector('.portfolio-overlay').style.opacity='0'">
+                <img src="img/espelho.jfif" alt="Polimento e Acabamento" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s;">
+                <div class="portfolio-overlay" style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(9,9,11,0.9), transparent); opacity: 0; transition: opacity 0.3s; display: flex; align-items: flex-end; padding: 16px;">
+                    <span style="color: white; font-weight: 500; font-size: 14px;">Acabamento Espelhado</span>
+                </div>
+            </div>
+            <div style="aspect-ratio: 4/5; background: #27272a; border-radius: 12px; overflow: hidden; position: relative; cursor: pointer;" onmouseover="this.querySelector('.portfolio-overlay').style.opacity='1'" onmouseout="this.querySelector('.portfolio-overlay').style.opacity='0'">
+                <img src="img/martelinho.jfif" alt="Detalhe Martelinho" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s;">
+                <div class="portfolio-overlay" style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(9,9,11,0.9), transparent); opacity: 0; transition: opacity 0.3s; display: flex; align-items: flex-end; padding: 16px;">
+                    <span style="color: white; font-weight: 500; font-size: 14px;">Martelinho de Ouro</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="sobre" style="padding: 96px 0; border-top: 1px solid #18181b; border-bottom: 1px solid #18181b;">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 64px; align-items: center;">
+            <div>
+                <h3 style="color: #ef4444; font-weight: bold; letter-spacing: 0.1em; text-transform: uppercase; font-size: 14px; margin-bottom: 8px;">Sobre Nós</h3>
+                <h2 style="font-size: clamp(1.875rem, 4vw, 2.5rem); font-weight: 900; color: white; margin-bottom: 24px; text-transform: uppercase;">Especialistas em <br> Restaurar a Perfeição</h2>
+                <p style="color: #a1a1aa; font-size: 18px; margin-bottom: 24px; line-height: 1.6;">A <strong>Alexandre Reparos Automotivos</strong> é referência em Sapucaia do Sul na recuperação estética e estrutural de veículos. Nosso foco está em entregar excelência absoluta em cada detalhe.</p>
+                <p style="color: #a1a1aa; font-size: 18px; margin-bottom: 32px; line-height: 1.6;">Com expertise em <strong>Martelinho de Ouro</strong>, nossa equipe é treinada para recuperar pequenos e grandes danos com o mínimo de interferência, preservando a originalidade do seu carro sempre que possível. Transparência, qualidade e confiança são a nossa marca registrada.</p>
+                <a href="https://wa.me/5551999045187?text=Olá! Vim pelo site e gostaria de fazer um orçamento." target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #fafafa; color: #09090b; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; transition: all 0.3s;" onmouseover="this.style.background='white'; this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#fafafa'; this.style.transform='translateY(0)'">
+                    Fale com a gente
+                    <i class="fas fa-chevron-right"></i>
+                </a>
+            </div>
+            
+                
+   
+    
+   
+           
+        
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contato" style="padding: 96px 0; background: #18181b; position: relative; overflow: hidden;">
+    <div style="position: absolute; top: 0; left: 0; width: 600px; height: 600px; background: rgba(220,38,38,0.05); border-radius: 50%; filter: blur(120px); pointer-events: none;"></div>
+    
+    <div class="container" style="position: relative;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); background: #09090b; border: 1px solid #27272a; border-radius: 24px; overflow: hidden;">
+            
+            <!-- Info -->
+            <div style="padding: 48px;">
+                <h2 style="font-size: clamp(1.875rem, 4vw, 2rem); font-weight: 900; color: white; margin-bottom: 32px; text-transform: uppercase;">Onde nos Encontrar</h2>
+                
+                <div style="display: flex; flex-direction: column; gap: 32px;">
+                    <div style="display: flex; gap: 16px;">
+                        <div style="width: 48px; height: 48px; background: #18181b; border: 1px solid #27272a; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-map-marker-alt" style="color: #ef4444; font-size: 20px;"></i>
+                        </div>
+                        <div>
+                            <h4 style="color: white; font-weight: bold; font-size: 18px; margin-bottom: 8px;">Endereço</h4>
+                            <p style="color: #a1a1aa; line-height: 1.6; font-size: 14px;">Rua Waldemar Boa Vista, 96<br>Sapucaia do Sul - RS</p>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 16px;">
+                        <div style="width: 48px; height: 48px; background: #18181b; border: 1px solid #27272a; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-phone" style="color: #ef4444; font-size: 20px;"></i>
+                        </div>
+                        <div>
+                            <h4 style="color: white; font-weight: bold; font-size: 18px; margin-bottom: 8px;">Contato</h4>
+                            <p style="color: #a1a1aa; margin-bottom: 8px;">(51) 99904-5187</p>
+                            <a href="https://wa.me/5551999045187?text=Olá! Vim pelo site e gostaria de fazer um orçamento." target="_blank" style="color: #ef4444; font-weight: 600; text-decoration: none; font-size: 14px; display: inline-flex; align-items: center; gap: 4px;" onmouseover="this.style.color='#f87171'" onmouseout="this.style.color='#ef4444'">
+                                Chamar no WhatsApp
+                                <i class="fas fa-chevron-right" style="font-size: 12px;"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+               <div style="margin-top: 48px; padding-top: 32px; border-top: 1px solid #27272a; text-align: center;">
+    <h4 style="color: #a1a1aa; margin-bottom: 16px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em;">Acompanhe nosso trabalho</h4>
+    <a href="https://instagram.com/alexandre_reparos_automotivos" target="_blank" style="display: flex; align-items: center; justify-content: center; gap: 12px; background: #18181b; border: 1px solid #27272a; color: white; padding: 12px 20px; border-radius: 12px; text-decoration: none; font-weight: 600; transition: all 0.3s; width: fit-content; margin: 0 auto; flex-wrap: wrap;" onmouseover="this.style.background='#27272a'" onmouseout="this.style.background='#18181b'">
+        <i class="fab fa-instagram" style="color: #ef4444; font-size: 20px;"></i>
+        <span style="word-break: break-word;">@alexandre_reparos_automotivos</span>
+    </a>
+</div>
+            </div>
+            
+            <!-- Map -->
+            <div style="background: #27272a; min-height: 400px; position: relative;">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3462.6366624446487!2d-51.14717752467615!3d-29.7881079714856!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x951968b6a3ed6743%3A0xf6398b1e428a1b55!2sR.%20Waldemar%20Boa%20Vista%2C%2096%20-%20S%C3%A3o%20Jos%C3%A9%2C%20Sapucaia%20do%20Sul%20-%20RS%2C%2093218-180!5e0!3m2!1spt-BR!2sbr!4v1716410000000!5m2!1spt-BR!2sbr" 
+                    width="100%" 
+                    height="100%" 
+                    style="border: 0; filter: invert(90%) hue-rotate(180deg) contrast(85%) opacity(0.8);" 
+                    allowfullscreen="" 
+                    loading="lazy"
+                    title="Mapa de Localização">
+                </iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer style="background: #09090b; padding: 32px 0; border-top: 1px solid #18181b; text-align: center;">
+    <div class="container">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 16px;">
+        </div>
+        <p style="color: #52525b; font-size: 12px;">
+            © <span id="currentYear"></span> Alexandre Reparos Automotivos. Todos os direitos reservados.
+        </p>
+    </div>
+</footer>
+
+<script>
+    // Loading screen
+    window.addEventListener('load', function() {
+        const loading = document.getElementById('loading');
+        loading.classList.add('hidden');
+        setTimeout(() => {
+            loading.style.display = 'none';
+        }, 500);
+    });
+
+    // Header scroll effect
+    window.addEventListener('scroll', function() {
+        const header = document.getElementById('header');
+        if (window.scrollY > 20) {
+            header.classList.add('header-scrolled');
+            header.classList.remove('header-initial');
+        } else {
+            header.classList.remove('header-scrolled');
+            header.classList.add('header-initial');
+        }
+    });
+
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    let isMenuOpen = false;
+
+    mobileBtn.addEventListener('click', function() {
+        if (isMenuOpen) {
+            mobileMenu.style.display = 'none';
+            mobileBtn.innerHTML = '<i class="fas fa-bars" style="font-size: 24px;"></i>';
+        } else {
+            mobileMenu.style.display = 'flex';
+            mobileBtn.innerHTML = '<i class="fas fa-times" style="font-size: 24px;"></i>';
+        }
+        isMenuOpen = !isMenuOpen;
+    });
+
+    // Close mobile menu when clicking on links
+    document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', function() {
+            mobileMenu.style.display = 'none';
+            mobileBtn.innerHTML = '<i class="fas fa-bars" style="font-size: 24px;"></i>';
+            isMenuOpen = false;
+        });
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Current year for footer
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Add fade-in animation on scroll
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('fade-in-up');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    // Observe sections
+    document.querySelectorAll('#servicos, #trabalhos, #sobre, #contato').forEach(section => {
+        observer.observe(section);
+    });
+
+    // Observe cards
+    document.querySelectorAll('.service-card').forEach(card => {
+        observer.observe(card);
+    });
+
+    // WhatsApp click tracking (opcional)
+    document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
+        link.addEventListener('click', function() {
+            console.log('WhatsApp click tracked');
+        });
+    });
+</script>
+
+</body>
+</html>
